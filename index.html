@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>울산 국공립 뜰안애어린이집</title>
+<meta name="description" content="울산 북구 매곡동 국공립 뜰안애어린이집 홈페이지입니다. 만 1세~만 5세, 평일 07:30~19:30 운영.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  /* 로고 색: 주황 #EB9023 · 초록 #8BBB47 · 노랑 #F1B24E */
+  :root{
+    --orange:#eb9023; --orange-soft:#fdf1e3; --orange-ink:#bd6a0c;
+    --green:#8bbb47;  --green-soft:#f0f6e6;  --green-ink:#56821f;
+    --yellow:#f1b24e; --yellow-soft:#fdf6e8;
+    --bg:#fffefb; --paper:#faf6ee; --ink:#33302b; --sub:#77706a; --line:#ebe4d8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Gowun Dodum',Pretendard,sans-serif;font-weight:400;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  /* 아직 채워야 하는 내용 표시 (실제 공개 전에 모두 지우기) */
+  .todo{background:#fff3b0;border-radius:3px;padding:0 4px;box-decoration-break:clone}
+
+  /* ── 상단 ── */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,254,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .top{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .brand img{width:38px}
+  .brand span{display:flex;flex-direction:column;line-height:1.2}
+  .brand small{font-size:.72rem;color:var(--sub);letter-spacing:.02em}
+  .brand b{font-family:'Gowun Dodum';font-weight:400;font-size:1.3rem}
+  .tabbar{display:flex;gap:2px}
+  .tabbar a{position:relative;padding:8px 12px;font-size:.95rem;color:#5a554f;white-space:nowrap}
+  .tabbar a::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transition:transform .25s}
+  .tabbar a:hover{color:var(--ink)}
+  .tabbar a.on{color:var(--ink);font-weight:700}
+  .tabbar a.on::after,.tabbar a:hover::after{transform:scaleX(1)}
+
+  /* ── 페이지 전환 ── */
+  .page{display:none}
+  .page.on{display:block}
+
+  /* 서브페이지 머리: 제목 + 위치 */
+  .page-head{border-bottom:1px solid var(--line);background:var(--paper)}
+  .page-head .wrap{padding-top:46px;padding-bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .page-head h1{font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.3}
+  .crumb{font-size:.82rem;color:var(--sub)}
+  .crumb b{color:var(--orange-ink);font-weight:600}
+
+  section{padding:64px 0}
+  section+section{border-top:1px solid var(--line)}
+  .title{font-size:clamp(1.45rem,2.8vw,1.85rem);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .title::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:12px 0 0 var(--green);margin-right:12px;flex-shrink:0}
+  .lead{color:var(--sub);margin-bottom:32px;max-width:640px}
+
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:8px;font-weight:600;font-size:.95rem;transition:.15s}
+  .btn.main{background:var(--orange);color:#fff}
+  .btn.main:hover{background:var(--orange-ink)}
+  .btn.line{border:1px solid #d9d0c2;background:#fff}
+  .btn.line:hover{border-color:var(--ink)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* ── 홈 ── */
+  .hero{position:relative;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line)}
+  .hero::after{content:'';position:absolute;right:-120px;top:-60px;width:560px;height:620px;background:url(logo.png) no-repeat center/contain;opacity:.13;pointer-events:none}
+  .hero .wrap{position:relative;z-index:1;padding-top:84px;padding-bottom:80px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+  .hero .hello{font-size:.95rem;color:var(--green-ink);font-weight:600;margin-bottom:14px}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.3;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--orange)}
+  .hero p.desc{color:#5f5952;font-size:1.05rem;margin-bottom:30px}
+  .glance{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 22px}
+  .glance div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+  .glance div:last-child{border:0}
+  .glance dt{color:var(--sub)}
+  .glance dd{font-weight:600;text-align:right}
+
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .quick a{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 24px;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+  .quick a:hover{background:var(--paper)}
+  .quick b{display:block;font-size:1.08rem;font-weight:600}
+  .quick small{color:var(--sub);font-size:.86rem}
+  .quick i{font-style:normal;color:var(--orange);font-size:1.2rem;transition:transform .2s}
+  .quick a:hover i{transform:translateX(4px)}
+
+  .more{font-size:.9rem;color:var(--sub);border-bottom:1px solid currentColor}
+  .more:hover{color:var(--ink)}
+
+  /* ── 인사말 ── */
+  .greet{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start}
+  .photo{aspect-ratio:3/4;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;color:var(--sub);font-size:.88rem;text-align:center}
+  .greet .first{font-family:'Gowun Dodum';font-size:1.3rem;color:var(--ink);margin-bottom:18px;line-height:1.6}
+  .greet p+p{margin-top:14px}
+  .greet p{color:#4b4640}
+  .sign{margin-top:26px;text-align:right;color:var(--ink)!important}
+  .sign b{font-family:'Gowun Dodum';font-weight:400;font-size:1.25rem;margin-left:8px}
+
+  /* ── 보육 철학 ── */
+  .phil{list-style:none;counter-reset:p;border-top:2px solid var(--ink)}
+  .phil li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 4px;border-bottom:1px solid var(--line)}
+  .phil b{font-family:'Gowun Dodum';font-weight:400;font-size:1.2rem}
+  .phil li:nth-child(1) b{color:var(--orange-ink)} .phil li:nth-child(2) b{color:var(--green-ink)}
+  .phil li:nth-child(3) b{color:#c48a1a} .phil li:nth-child(4) b{color:var(--orange-ink)}
+  .phil span{color:var(--sub)}
+
+  .logo-story{display:grid;grid-template-columns:150px 1fr;gap:36px;align-items:center}
+
+  /* ── 반 소개 ── */
+  .class-group{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .class-group:first-of-type{border-top:2px solid var(--ink)}
+  .class-group h3{font-size:1.15rem}
+  .class-group h3 small{display:block;font-family:Pretendard;font-size:.8rem;color:var(--sub)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 18px 7px 7px}
+  .chip i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.85rem;font-weight:700;color:#fff}
+  .chip b{font-weight:600}
+  .chip small{color:var(--sub);font-size:.82rem}
+  .o{background:var(--orange)} .g{background:var(--green)} .y{background:var(--yellow)}
+
+  /* 연령 탭 */
+  .tabs{display:flex;gap:0;margin-bottom:26px;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tab{border:0;background:none;padding:12px 20px;cursor:pointer;font:inherit;font-weight:600;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .tab.on{color:var(--ink);border-color:var(--green)}
+  .age{display:none}
+  .age.on{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .age h3{font-size:1.1rem;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .age ul{list-style:none}
+  .age li{padding:7px 0 7px 18px;position:relative;font-size:.96rem;color:#4b4640}
+  .age li::before{content:'';position:absolute;left:2px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+  /* 반 상세 */
+  .chip{cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s}
+  .chip:hover{border-color:#cfc4b2}
+  .chip.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .cls-detail{margin-top:34px;background:var(--paper);border-radius:14px;padding:30px 32px}
+  .cls-detail .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .cls-detail .hd h3{font-size:1.6rem}
+  .cls-detail .hd span{color:var(--sub)}
+  .cls-detail .intro{color:#4b4640;margin-bottom:24px}
+  .cls-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:34px}
+  .cls-cols h4{font-size:.95rem;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .prog{list-style:none}
+  .prog li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .prog li:last-child{border:0}
+  .prog b{font-weight:600}
+  .prog small{display:block;color:var(--sub);font-size:.86rem}
+  .after{display:flex;flex-wrap:wrap;gap:8px}
+  .after span{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:.9rem}
+  .grow{list-style:none;margin-top:22px}
+  .grow li{padding:5px 0 5px 16px;position:relative;font-size:.93rem;color:#4b4640}
+  .grow li::before{content:'';position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .fine{font-size:.82rem;color:var(--sub);margin-top:10px}
+
+  /* 교육과정 */
+  .cur{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .cur h3{font-size:1.2rem;margin-bottom:4px}
+  .cur .who{font-size:.85rem;color:var(--sub);margin-bottom:12px}
+  .cur ol{list-style:none;counter-reset:c;border-top:2px solid var(--ink)}
+  .cur li{counter-increment:c;padding:11px 0 11px 30px;border-bottom:1px solid var(--line);position:relative;font-size:.94rem}
+  .cur li::before{content:counter(c);position:absolute;left:4px;color:var(--orange-ink);font-weight:700}
+  .cur li b{font-weight:600;margin-right:6px}
+  .themes{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:.93rem;min-width:520px}
+  .themes th,.themes td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+  .themes thead th{background:var(--paper);font-weight:700}
+  .themes tbody th{width:70px;color:var(--orange-ink);font-weight:600}
+  .themes td+td{border-left:1px solid var(--line)}
+  .local{display:flex;flex-wrap:wrap;gap:8px}
+  .local span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;background:#fff}
+
+  /* 일과 토글 */
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:22px;background:#fff}
+  .seg button{border:0;background:none;font:inherit;font-weight:600;color:var(--sub);padding:8px 22px;border-radius:999px;cursor:pointer}
+  .seg button.on{background:var(--ink);color:#fff}
+  .routine{display:none}.routine.on{display:table}
+  .why{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+  .why div{padding:16px 0;border-bottom:1px solid var(--line)}
+  .why b{display:block;font-weight:600;margin-bottom:2px}
+  .why span{color:var(--sub);font-size:.92rem}
+
+  /* ── 하루 일과 ── */
+  .day{width:100%;max-width:760px;border-collapse:collapse;border-top:2px solid var(--ink)}
+  .day th,.day td{padding:15px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .day th{width:120px;color:var(--orange-ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .day td b{font-weight:600}
+  .day td span{display:block;color:var(--sub);font-size:.9rem}
+
+  /* 식단 */
+  .menu-table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:560px;border-top:2px solid var(--ink)}
+  .menu-table th,.menu-table td{padding:14px 10px;text-align:center;border-bottom:1px solid var(--line);vertical-align:top}
+  .menu-table thead th{font-weight:700;background:var(--paper)}
+  .menu-table tbody th{white-space:nowrap;color:var(--green-ink);font-weight:600;width:90px}
+  .menu-table td+td,.menu-table th+td{border-left:1px solid var(--line)}
+  .scroll-x{overflow-x:auto}
+
+  /* ── 공지 ── */
+  .notice{list-style:none;border-top:2px solid var(--ink)}
+  .notice li{display:flex;justify-content:space-between;gap:12px;padding:17px 6px;border-bottom:1px solid var(--line)}
+  .notice li > a, .notice summary{display:flex;justify-content:space-between;gap:12px;width:100%}
+  .notice .tag{display:inline-block;font-size:.75rem;border-radius:4px;padding:1px 7px;margin-right:10px;font-weight:600;vertical-align:1px}
+  .tag.ev{background:var(--orange-soft);color:var(--orange-ink)}
+  .tag.in{background:var(--green-soft);color:var(--green-ink)}
+  .tag.pin{background:var(--ink);color:#fff}
+  .notice time{color:var(--sub);font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .notice li.d{display:block;padding:0}
+  .notice summary{padding:17px 6px;cursor:pointer;list-style:none}
+  .notice summary::-webkit-details-marker{display:none}
+  .notice summary:hover,.notice li > a:hover{color:var(--orange-ink)}
+  .notice details[open] summary{font-weight:600}
+  .notice .nb{padding:4px 12px 22px;white-space:pre-wrap;color:#4b4640;font-size:.95rem}
+
+  /* ── 앨범 ── */
+  .album{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .album figure{cursor:pointer}
+  .album .thumb{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--paper)}
+  .album .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .album figure:hover img{transform:scale(1.04)}
+  .album figcaption{padding:10px 2px 0;font-weight:600}
+  .album figcaption small{display:block;color:var(--sub);font-size:.82rem;font-weight:400}
+  .empty{padding:60px 20px;text-align:center;color:var(--sub);background:var(--paper);border-radius:12px}
+  .note{margin-top:24px;font-size:.88rem;color:var(--sub)}
+
+  #lb{position:fixed;inset:0;background:rgba(20,16,12,.92);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:78vh;border-radius:6px}
+  #lb .cap{margin-top:12px;font-size:.95rem;opacity:.85}
+  #lb button{position:absolute;background:rgba(255,255,255,.15);border:0;color:#fff;font-size:1.6rem;width:48px;height:48px;border-radius:50%;cursor:pointer}
+  #lb .x{top:16px;right:16px} #lb .pv{left:12px;top:50%} #lb .nx{right:12px;top:50%}
+
+  /* ── 입소 ── */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+  .steps li{padding:22px 20px 24px 0;border-bottom:1px solid var(--line)}
+  .steps li+li{padding-left:20px;border-left:1px solid var(--line)}
+  .steps em{font-style:normal;font-size:.8rem;font-weight:700;color:var(--orange-ink)}
+  .steps h3{font-size:1.12rem;margin:4px 0 6px}
+  .steps p{color:var(--sub);font-size:.92rem}
+
+  /* ── 오시는 길 ── */
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+  .map{width:100%;aspect-ratio:16/11;border:0;border-radius:10px;background:var(--paper)}
+  .info{list-style:none;border-top:2px solid var(--ink)}
+  .info li{padding:15px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:84px 1fr}
+  .info b{color:var(--sub);font-weight:500}
+
+  footer{background:#2f2c28;color:#bdb5aa;padding:40px 0 46px;font-size:.86rem}
+  footer .brand{margin-bottom:14px}
+  footer .brand b{color:#fff}
+  footer .brand img{background:#fff;border-radius:8px;padding:4px}
+  footer a{text-decoration:underline;text-underline-offset:3px}
+
+  /* ── 스크롤하면 스르륵 나타나기 ── */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .rv{opacity:1;transform:none;transition:none} }
+
+  /* ── 휴대폰 ── */
+  @media (max-width:900px){
+    .top{flex-direction:column;align-items:stretch;height:auto;gap:0;padding-top:12px}
+    .brand{padding-bottom:6px}
+    .tabbar{overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:0 14px}
+    .tabbar::-webkit-scrollbar{display:none}
+    .tabbar a{padding:10px 10px 12px;font-size:.92rem}
+    .tabbar a::after{left:10px;right:10px}
+    .hero .wrap,.greet,.two,.age.on,.logo-story{grid-template-columns:1fr}
+    .hero .wrap{padding-top:56px;padding-bottom:52px;gap:32px}
+    .hero::after{width:380px;height:420px;right:-140px;top:-30px}
+    .photo{max-width:200px}
+    .quick{grid-template-columns:1fr 1fr}
+    .phil li,.class-group{grid-template-columns:1fr;gap:6px}
+    .cls-cols,.cur,.why{grid-template-columns:1fr}
+    .cls-detail{padding:24px 20px}
+    .seg button{padding:8px 14px;font-size:.88rem;white-space:nowrap}
+    .day th{width:92px;font-size:.85rem;padding-left:2px}
+    .steps{grid-template-columns:1fr 1fr}
+    .steps li:nth-child(3){padding-left:0;border-left:0}
+    .album{grid-template-columns:1fr 1fr;gap:14px}
+    section{padding:48px 0}
+  }
+  @media (max-width:520px){
+    .quick,.steps{grid-template-columns:1fr}
+    .steps li,.steps li+li{padding-left:0;border-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a href="#home" class="brand">
+      <img src="logo.png" alt="뜰안애어린이집 로고">
+      <span><small>울산 국공립</small><b>뜰안애어린이집</b></span>
+    </a>
+    <nav class="tabbar">
+      <a href="#home">홈</a>
+      <a href="#about">어린이집 소개</a>
+      <a href="#classes">반·교육과정</a>
+      <a href="#day">하루일과·식단</a>
+      <a href="#news">공지사항</a>
+      <a href="#album">행사 앨범</a>
+      <a href="#join">입소 안내</a>
+      <a href="#map">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ════════ 홈 ════════ -->
+<div class="page" id="p-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="hello">울산 북구 매곡동 국공립 어린이집</p>
+        <h1>뜰 안에 <em>사랑</em>이<br>가득한 곳, 뜰안애</h1>
+        <p class="desc">존중받는 아이, 행복한 아이, 창의적인 어린이.<br>2018년 문을 연 뒤로 만 1세부터 만 5세까지의 아이들이<br>매일 놀고 먹고 웃으며 자라고 있습니다.</p>
+        <div class="btns">
+          <a href="#join" class="btn main">입소 안내</a>
+          <a href="tel:0522813555" class="btn line">전화 상담 052-281-3555</a>
+        </div>
+      </div>
+      <dl class="glance">
+        <div><dt>운영시간</dt><dd>평일 07:30 ~ 19:30</dd></div>
+        <div><dt>대상</dt><dd>만 1세 ~ 만 5세 · 장애통합</dd></div>
+        <div><dt>위치</dt><dd>북구 매곡1로 32</dd></div>
+        <div><dt>상담</dt><dd>052-281-3555</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="quick">
+        <a href="#about"><span><b>어린이집 소개</b><small>원장 인사말, 보육 철학</small></span><i>→</i></a>
+        <a href="#classes"><span><b>반·교육과정</b><small>반 구성, 연령별 교육</small></span><i>→</i></a>
+        <a href="#day"><span><b>하루일과·식단</b><small>일과표, 이번 주 식단</small></span><i>→</i></a>
+        <a href="#news"><span><b>공지사항</b><small>가정통신문, 행사 안내</small></span><i>→</i></a>
+        <a href="#album"><span><b>행사 앨범</b><small>행사 사진</small></span><i>→</i></a>
+        <a href="#map"><span><b>오시는 길</b><small>지도, 연락처</small></span><i>→</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-top:0;padding-top:0">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px">
+        <h2 class="title" style="margin:0">공지사항</h2>
+        <a href="#news" class="more">더보기</a>
+      </div>
+      <ul class="notice" id="home-notice"></ul>
+    </div>
+  </section>
+</div>
+
+<!-- ════════ 어린이집 소개 ════════ -->
+<div class="page" id="p-about">
+  <div class="page-head"><div class="wrap"><h1>어린이집 소개</h1><p class="crumb">홈 › <b>어린이집 소개</b></p></div></div>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">원장 인사말</h2>
+      <div class="greet" style="margin-top:28px">
+        <div class="photo"><img src="logo.png" alt="" style="width:55%;opacity:.9"></div>
+        <div>
+          <p class="first">안녕하세요.<br>울산 국공립 뜰안애어린이집 원장 김민정입니다.</p>
+          <p>‘뜰안애’라는 이름에는 마당 안에 가득한 사랑이라는 뜻이 담겨 있습니다. 아이들이 아침에 문을 열고 들어설 때 집처럼 편안하고, 하루 종일 마음껏 웃고 뛰놀다 돌아갈 수 있는 곳. 저희가 날마다 지키고 싶은 모습입니다.</p>
+          <p>아이들은 모두 저마다의 속도로 자랍니다. 조금 늦어도, 조금 서툴러도 괜찮다고 기다려 주는 것이 어른의 몫이라고 생각합니다. 뜰안애 선생님들은 아이의 작은 몸짓과 말 한마디에도 귀 기울이며, 놀이 속에서 스스로 생각하고 배우는 힘을 길러 주려 합니다.</p>
+          <p>무엇보다 아이를 함께 키우는 동반자로서 부모님과 마음을 나누겠습니다. 궁금하신 점이나 걱정되는 일이 있으시면 언제든 편하게 찾아 주세요. 소중한 아이를 믿고 맡겨 주셔서 감사합니다.</p>
+          <p class="sign">원장<b>김민정</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">원훈과 보육 목표</h2>
+      <p class="lead" style="font-family:'Gowun Dodum';font-size:1.25rem;color:var(--ink)">존중받는 아이, 행복한 아이, 창의적인 어린이</p>
+      <ul class="phil">
+        <li><b>아동 중심, 놀이 중심</b><span>통합보육과정을 통해 아이가 주인공이 되는 놀이를 실천하고, 자연 속 체험을 바탕으로 아이들이 자기 생각을 마음껏 표현하도록 돕습니다.</span></li>
+        <li><b>바른 마음, 튼튼한 몸</b><span>튼튼한 몸과 바른 마음가짐을 가진 건강한 사람으로 자라도록, 그리고 더불어 사는 바탕을 기르도록 함께합니다.</span></li>
+        <li><b>스스로 하는 힘</b><span>기초 능력을 토대로 자신을 표현하고, 스스로 계획하고 해내는 자기 주도적인 어린이로 자라도록 지원합니다.</span></li>
+        <li><b>함께 키우는 어린이집</b><span>부모님, 지역사회와 의견을 나누고 운영에 반영하며 공동육아를 지향합니다.</span></li>
+      </ul>
+      <div class="cur" style="margin-top:40px">
+        <div><h3>이런 어린이로 자라요</h3><ul class="grow" style="margin-top:8px">
+          <li>밝고 긍정적인 자아상을 가진 어린이</li><li>자기 생각과 감정을 표현할 줄 아는 창의적인 어린이</li><li>사랑하고 감사할 줄 아는 예의 바른 어린이</li></ul></div>
+        <div><h3>이런 교사가 되겠습니다</h3><ul class="grow" style="margin-top:8px">
+          <li>아이의 인격과 성품을 소중히 여기는 교사</li><li>배움과 놀이를 연구하며 최선을 다하는 교사</li><li>아이들을 사랑하고 아동 중심 보육을 실천하는 교사</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">로고 이야기</h2>
+      <div class="logo-story" style="margin-top:22px">
+        <img src="logo.png" alt="뜰안애어린이집 로고" style="width:130px">
+        <p style="color:#4b4640">두 사람이 팔을 둥글게 모아 하트를 만들고, 그 안에서 아이가 두 팔을 벌리고 서 있는 모습입니다. 가정과 어린이집이 함께 아이를 품고, 아이는 그 안에서 마음껏 자란다는 뜻을 담았습니다.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════ 반·교육과정 ════════ -->
+<div class="page" id="p-classes">
+  <div class="page-head"><div class="wrap"><h1>반·교육과정</h1><p class="crumb">홈 › <b>반·교육과정</b></p></div></div>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">반 구성</h2>
+      <p class="lead">반 이름은 바닷가와 들에서 자라는 풀꽃 이름에서 따왔습니다. <b style="color:var(--ink)">반을 누르면 그 반에서 하는 활동을 볼 수 있어요.</b></p>
+      <div class="class-group">
+        <h3>영아반<small>만 1세 ~ 만 2세</small></h3>
+        <div class="chips">
+          <button class="chip" data-c="봄맞이"><i class="o">봄</i><b>봄맞이반</b><small>만 1세</small></button>
+          <button class="chip" data-c="사랑초"><i class="g">사</i><b>사랑초반</b><small>만 1세</small></button>
+          <button class="chip" data-c="설유화"><i class="y">설</i><b>설유화반</b><small>만 2세</small></button>
+          <button class="chip" data-c="곰딸기"><i class="o">곰</i><b>곰딸기반</b><small>만 2세</small></button>
+        </div>
+      </div>
+      <div class="class-group">
+        <h3>유아반<small>만 3세 ~ 만 5세</small></h3>
+        <div class="chips">
+          <button class="chip" data-c="해란초"><i class="g">해</i><b>해란초반</b><small>만 3세</small></button>
+          <button class="chip" data-c="갯버들"><i class="y">갯</i><b>갯버들반</b><small>만 4세</small></button>
+          <button class="chip" data-c="갯완두"><i class="o">갯</i><b>갯완두반</b><small>만 5세</small></button>
+        </div>
+      </div>
+      <p class="fine">장애 영유아가 친구들과 함께 생활하는 장애 통합보육(유아)도 운영하고 있습니다.</p>
+
+      <div class="cls-detail" id="cls-detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">교육과정</h2>
+      <p class="lead">국가 수준 보육과정을 바탕으로 영유아 중심, 놀이 중심으로 운영합니다.</p>
+      <div class="cur">
+        <div>
+          <h3>제4차 표준보육과정</h3><p class="who">영아반 · 만 1세 ~ 만 2세</p>
+          <ol>
+            <li><b>신체운동</b>실내외에서 몸을 움직이며 건강하고 안전하게 생활해요</li>
+            <li><b>의사소통</b>일상에 필요한 말을 익히고 상상력을 길러요</li>
+            <li><b>사회관계</b>나를 소중히 여기고 친구와 더불어 지내요</li>
+            <li><b>예술경험</b>아름다운 것에 관심을 갖고 자유롭게 표현해요</li>
+            <li><b>자연탐구</b>궁금한 것을 탐색하며 자연과 가까워져요</li>
+          </ol>
+        </div>
+        <div>
+          <h3>2019 개정 누리과정</h3><p class="who">유아반 · 만 3세 ~ 만 5세</p>
+          <ol>
+            <li><b>신체운동·건강</b>나를 소중히 알고 건강하고 안전한 습관을 길러요</li>
+            <li><b>의사소통</b>자기 일을 스스로 해결하는 기초 능력을 길러요</li>
+            <li><b>사회관계</b>사람과 자연을 존중하고 배려하며 소통해요</li>
+            <li><b>예술경험</b>일상에서 아름다움을 느끼고 감수성을 키워요</li>
+            <li><b>자연탐구</b>호기심과 탐구심으로 상상력과 창의력을 길러요</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">2026학년도 월별 놀이 주제</h2>
+      <p class="lead">달마다 큰 주제를 정하고, 아이들의 관심에 따라 놀이를 넓혀 갑니다.</p>
+      <div class="scroll-x">
+        <table class="themes">
+          <thead><tr><th>월</th><th>영아반 (1~2세)</th><th>유아반 (3~5세)</th></tr></thead>
+          <tbody>
+            <tr><th>3월</th><td>즐거운 어린이집에 왔어요</td><td>원과 친구</td></tr>
+            <tr><th>4월</th><td>따뜻한 봄이에요</td><td>봄과 동식물</td></tr>
+            <tr><th>5월</th><td>가족이에요</td><td>나와 가족</td></tr>
+            <tr><th>6월</th><td>나는요</td><td>우리 동네</td></tr>
+            <tr><th>7월</th><td>즐거운 여름이에요</td><td>여름과 건강</td></tr>
+            <tr><th>8월</th><td>동물 놀이 해요</td><td>교통기관</td></tr>
+            <tr><th>9월</th><td>다양한 탈것이 있어요</td><td>우리나라</td></tr>
+            <tr><th>10월</th><td>알록달록 가을이에요</td><td>가을, 세계 여러 나라</td></tr>
+            <tr><th>11월</th><td>색과 모양으로 놀이해요</td><td>환경과 생활</td></tr>
+            <tr><th>12월</th><td>추운 겨울이에요</td><td>겨울</td></tr>
+            <tr><th>1월</th><td>사랑하는 우리 반이에요</td><td>생활 도구</td></tr>
+            <tr><th>2월</th><td>나는 형님이에요</td><td>형님반에 가요</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">지역과 함께하는 활동</h2>
+      <p class="lead">어린이집 밖으로 나가 이웃과 자연을 만납니다.</p>
+      <div class="local">
+        <span>주민화합축제</span><span>숲체험</span><span>박상진호수공원</span><span>편백숲</span><span>경로당 방문</span><span>유아교육진흥원</span><span>불우이웃돕기 아나바다</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════ 하루일과·식단 ════════ -->
+<div class="page" id="p-day">
+  <div class="page-head"><div class="wrap"><h1>하루일과·식단</h1><p class="crumb">홈 › <b>하루일과·식단</b></p></div></div>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">하루 일과</h2>
+      <p class="lead">등원은 09:00 ~ 09:50, 기본보육 하원은 15:00 ~ 16:00입니다. 07:30 ~ 09:00은 통합보육, 16:00 ~ 19:30은 연장보육으로 운영해요.</p>
+      <div class="seg" role="tablist">
+        <button class="on" data-r="r-infant">영아반 (만 1~2세)</button>
+        <button data-r="r-kid">유아반 (만 3~5세)</button>
+      </div>
+      <table class="day routine on" id="r-infant">
+        <tr><th>07:30 ~ 09:00</th><td><b>통합보육</b><span>일찍 오는 친구들과 함께 지내요</span></td></tr>
+        <tr><th>09:00 ~ 09:50</th><td><b>등원, 인사 나누기</b></td></tr>
+        <tr><th>오전</th><td><b>오전 실내 놀이</b><span>놀이하다 먹고 싶을 때 자유롭게 오전 간식을 먹어요</span></td></tr>
+        <tr><th></th><td><b>이야기 나누기, 대·소집단 활동</b></td></tr>
+        <tr><th>점심</th><td><b>점심 식사</b></td></tr>
+        <tr><th>오후</th><td><b>낮잠</b><span>잠이 오지 않는 아이는 선생님과 조용히 쉬어요</span></td></tr>
+        <tr><th></th><td><b>바깥 놀이, 신체 활동</b></td></tr>
+        <tr><th></th><td><b>요일별 특별활동</b></td></tr>
+        <tr><th></th><td><b>오후 간식, 오후 실내 놀이</b></td></tr>
+        <tr><th>15:00 ~ 16:00</th><td><b>기본보육 귀가</b></td></tr>
+        <tr><th>16:00 ~ 19:30</th><td><b>통합·연장 보육</b></td></tr>
+      </table>
+      <table class="day routine" id="r-kid">
+        <tr><th>07:30 ~ 09:00</th><td><b>통합보육</b><span>일찍 오는 친구들과 함께 지내요</span></td></tr>
+        <tr><th>09:00 ~ 09:50</th><td><b>등원, 인사 나누기</b></td></tr>
+        <tr><th>오전</th><td><b>오전 실내 놀이</b><span>놀이하다 먹고 싶을 때 자유롭게 오전 간식을 먹어요</span></td></tr>
+        <tr><th></th><td><b>이야기 나누기, 대·소집단 활동</b></td></tr>
+        <tr><th>점심</th><td><b>점심 식사</b></td></tr>
+        <tr><th>오후</th><td><b>대·소집단 활동</b><span>중점 프로그램(미술, 독서, 코딩, 한글·수학 등)</span></td></tr>
+        <tr><th></th><td><b>바깥 놀이, 신체 활동</b></td></tr>
+        <tr><th></th><td><b>요일별 특별활동</b><span>영어, 체육, 스피치, 주산, 음악 등</span></td></tr>
+        <tr><th></th><td><b>오후 간식, 오후 실내 놀이</b></td></tr>
+        <tr><th>15:00 ~ 16:00</th><td><b>기본보육 귀가</b></td></tr>
+        <tr><th>16:00 ~ 19:30</th><td><b>통합·연장 보육</b></td></tr>
+      </table>
+      <p class="fine">날씨와 반 사정에 따라 순서가 조금 바뀔 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">일과 속 시간들</h2>
+      <div class="why" style="margin-top:20px">
+        <div><b>자유 선택 활동</b><span>교실마다 쌓기, 언어, 역할, 수·조작, 과학, 조형, 음률 영역이 있어요. 하고 싶은 놀이를 스스로 골라 놀며 자기주도성과 성취감을 키워요.</span></div>
+        <div><b>이야기 나누기</b><span>주제를 두고 선생님, 친구들과 이야기를 주고받으며 생각을 넓혀요.</span></div>
+        <div><b>바깥 놀이</b><span>하루 한 시간 이상 바깥에서 햇볕과 바람을 느끼며 몸을 움직여요. 날씨가 궂은 날은 실내 신체 활동으로 대신해요.</span></div>
+        <div><b>대·소집단 활동</b><span>미술, 동화, 동극, 신체, 음악, 과학 등 중점 프로그램을 함께 모여 해요.</span></div>
+        <div><b>낮잠과 휴식</b><span>피곤함을 풀고 에너지를 채우는 시간이에요. 잠이 안 오는 아이는 편히 쉬어요.</span></div>
+        <div><b>급식과 간식</b><span>영양 균형을 생각한 식단으로 다양한 식재료를 경험하고, 바른 식습관을 익혀요.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">이번 주 식단</h2>
+      <p class="lead">신선한 재료로 정성껏 준비합니다. <b id="meal-week" style="color:var(--orange-ink)"></b></p>
+      <div class="scroll-x">
+        <table class="menu-table" id="meal-table">
+          <thead><tr><th></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr></thead>
+          <tbody><tr><td colspan="6" style="padding:40px 10px;color:var(--sub)">이번 주 식단을 준비하고 있어요.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════ 공지사항 ════════ -->
+<div class="page" id="p-news">
+  <div class="page-head"><div class="wrap"><h1>공지사항</h1><p class="crumb">홈 › <b>공지사항</b></p></div></div>
+  <section>
+    <div class="wrap">
+      <ul class="notice" id="all-notice"></ul>
+    </div>
+  </section>
+</div>
+
+<!-- ════════ 행사 앨범 ════════ -->
+<div class="page" id="p-album">
+  <div class="page-head"><div class="wrap"><h1>행사 앨범</h1><p class="crumb">홈 › <b>행사 앨범</b></p></div></div>
+  <section>
+    <div class="wrap">
+      <div class="album" id="album-grid"></div>
+      <div class="empty" id="album-empty">아직 올라온 앨범이 없습니다.</div>
+      <p class="note">사진은 학부모님의 공개 동의를 받은 뒤 올리고 있습니다. 사진을 누르면 크게 볼 수 있어요.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ════════ 입소 안내 ════════ -->
+<div class="page" id="p-join">
+  <div class="page-head"><div class="wrap"><h1>입소 안내</h1><p class="crumb">홈 › <b>입소 안내</b></p></div></div>
+  <section>
+    <div class="wrap">
+      <h2 class="title">입소 절차</h2>
+      <p class="lead">국공립어린이집은 ‘임신육아종합포털 아이사랑’의 입소대기 순서에 따라 입소합니다.</p>
+      <ol class="steps">
+        <li><em>1단계</em><h3>입소대기 신청</h3><p>아이사랑 포털이나 앱에서 뜰안애어린이집을 골라 대기 신청합니다.</p></li>
+        <li><em>2단계</em><h3>입소 확정</h3><p>순번이 되면 어린이집에서 연락드립니다. 포털에서 입소 확정을 해 주세요.</p></li>
+        <li><em>3단계</em><h3>상담, 서류 제출</h3><p>원에 방문해 상담하고 건강검진 결과 등 입소 서류를 냅니다.</p></li>
+        <li><em>4단계</em><h3>적응 기간</h3><p>처음에는 짧게 머물다가 아이 속도에 맞춰 시간을 늘려 갑니다.</p></li>
+      </ol>
+      <div class="btns" style="margin-top:30px">
+        <a href="https://www.childcare.go.kr" target="_blank" rel="noopener" class="btn main">아이사랑 포털 바로가기</a>
+        <a href="tel:0522813555" class="btn line">상담 전화 052-281-3555</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════ 오시는 길 ════════ -->
+<div class="page" id="p-map">
+  <div class="page-head"><div class="wrap"><h1>오시는 길</h1><p class="crumb">홈 › <b>오시는 길</b></p></div></div>
+  <section>
+    <div class="wrap two">
+      <div>
+        <iframe class="map" loading="lazy" title="뜰안애어린이집 지도"
+          src="https://maps.google.com/maps?q=%EC%9A%B8%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EB%A7%A4%EA%B3%A11%EB%A1%9C%2032&z=16&output=embed"></iframe>
+        <div class="btns" style="margin-top:14px">
+          <a class="btn line" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/울산 북구 매곡1로 32">카카오맵</a>
+          <a class="btn line" target="_blank" rel="noopener" href="https://map.naver.com/p/search/울산 북구 매곡1로 32">네이버지도</a>
+        </div>
+      </div>
+      <ul class="info">
+        <li><b>주소</b><span>울산광역시 북구 매곡1로 32<br>에일린의뜰 2차 관리동</span></li>
+        <li><b>전화</b><a href="tel:0522813555">052-281-3555</a></li>
+        <li><b>팩스</b><span>052-281-3557</span></li>
+        <li><b>운영시간</b><span>평일 07:30 ~ 19:30<br><small style="color:var(--sub)">기본보육 ~16:00 · 연장보육 16:00 ~ 19:30</small></span></li>
+        <li><b>휴원일</b><span>토·일요일, 공휴일</span></li>
+        <li><b>차량</b><span>통학버스는 운행하지 않습니다</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><img src="logo.png" alt=""><span><b>울산 국공립 뜰안애어린이집</b></span></div>
+    <p>울산광역시 북구 매곡1로 32 에일린의뜰 2차 관리동 · 전화 052-281-3555 · 원장 김민정</p>
+    <p style="margin-top:8px;opacity:.6">© 2026 뜰안애어린이집 · <a href="admin.html">관리자</a></p>
+  </div>
+</footer>
+
+<div id="lb" onclick="if(event.target===this)closeLb()">
+  <button class="x" onclick="closeLb()" aria-label="닫기">✕</button>
+  <button class="pv" onclick="lbGo(-1)" aria-label="이전">‹</button>
+  <img id="lb-img" alt="">
+  <button class="nx" onclick="lbGo(1)" aria-label="다음">›</button>
+  <p class="cap" id="lb-cap"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+  // ── 기본 공지 (인터넷이 안 되거나 DB가 비었을 때) ──
+  const NOTICES = [];   // 공지는 관리자 화면에서 올려요
+  const tagCls = t => t==='행사' ? 'ev' : 'in';
+  const head = n => `<span>${n.pinned?'<span class="tag pin">필독</span>':''}<span class="tag ${tagCls(n.tag)}">${esc(n.tag)}</span>${esc(n.title)}</span><time>${n.date}</time>`;
+  function renderNotices(list){
+    document.getElementById('all-notice').innerHTML = list.map(n => n.body
+      ? `<li class="d"><details><summary>${head(n)}</summary><div class="nb">${esc(n.body)}</div></details></li>`
+      : `<li>${head(n)}</li>`).join('') || '<li style="color:var(--sub)">등록된 공지가 없습니다.</li>';
+    document.getElementById('home-notice').innerHTML = list.slice(0,4).map(n => `<li><a href="#news">${head(n)}</a></li>`).join('') || '<li style="color:var(--sub)">등록된 공지가 없습니다.</li>';
+  }
+  renderNotices(NOTICES);
+
+  // ── Supabase에서 공지·식단·앨범 불러오기 (실패하면 위의 기본 내용 그대로) ──
+  async function loadFromDB(){
+    try {
+      const { data, error } = await supa.from('hp_notices').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false});
+      if (!error && data.length) renderNotices(data.map(n => ({ ...n, date: dotDate(new Date(n.created_at).toLocaleDateString('sv')) })));
+    } catch(e) { console.warn(e); }
+
+    try {
+      const today = new Date();
+      const target = mondayOf(today);
+      if (today.getDay()===0 || today.getDay()===6) target.setDate(target.getDate()+7); // 주말엔 다음 주 식단
+      const { data } = await supa.from('hp_meals').select('*').lte('week_start', ymd(target)).order('week_start',{ascending:false}).limit(1);
+      if (data && data[0]) {
+        const w = data[0], br = t => esc(t).replace(/\n/g,'<br>');
+        document.getElementById('meal-table').innerHTML =
+          `<thead><tr><th></th>${DAYS.map(([,k])=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${
+           MEALS.map(([m,label])=>`<tr><th>${label}</th>${DAYS.map(([d])=>`<td>${br(w.data?.[d]?.[m] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+        document.getElementById('meal-week').textContent = weekLabel(parseYmd(w.week_start));
+        
+      }
+    } catch(e) { console.warn(e); }
+
+    try {
+      const { data } = await supa.from('hp_albums').select('*').order('event_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});
+      const list = (data || []).filter(a => a.photos.length);
+      if (list.length) {
+        ALBUMS = list;
+        document.getElementById('album-empty').remove();
+        document.getElementById('album-grid').innerHTML = list.map((a,i) => `
+          <figure onclick="openLb(${i})"><div class="thumb"><img src="${photoUrl(a.photos[0])}" loading="lazy" alt=""></div>
+          <figcaption>${esc(a.title)}<small>${dotDate(a.event_date)} · 사진 ${a.photos.length}장</small></figcaption></figure>`).join('');
+        setupReveal(document.getElementById('album-grid'));
+      }
+    } catch(e) { console.warn(e); }
+  }
+
+  // ── 앨범 크게 보기 ──
+  let ALBUMS = [], lbA = 0, lbI = 0;
+  function openLb(i){ lbA=i; lbI=0; drawLb(); document.getElementById('lb').classList.add('on'); }
+  function closeLb(){ document.getElementById('lb').classList.remove('on'); }
+  function lbGo(n){ const len=ALBUMS[lbA].photos.length; lbI=(lbI+n+len)%len; drawLb(); }
+  function drawLb(){ const a=ALBUMS[lbA]; document.getElementById('lb-img').src=photoUrl(a.photos[lbI]); document.getElementById('lb-cap').textContent=`${a.title} · ${lbI+1} / ${a.photos.length}`; }
+  document.addEventListener('keydown', e => { if(!document.getElementById('lb').classList.contains('on')) return;
+    if(e.key==='Escape') closeLb(); if(e.key==='ArrowLeft') lbGo(-1); if(e.key==='ArrowRight') lbGo(1); });
+
+  // ── 스크롤하면 스르륵 나타나기 ──
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+  // 목록·표는 한 줄씩, 나머지는 덩어리째
+  const ITEMS  = '.quick > a, .phil > li, .class-group, .day tr, .menu-table tbody tr, .notice > li, .album > figure, .steps > li, .info > li';
+  const BLOCKS = '.hero .wrap > *, .page-head .wrap > *, section .wrap > *';
+  function setupReveal(root){
+    if (!io) return;
+    const els = [...root.querySelectorAll(ITEMS)];
+    root.querySelectorAll(BLOCKS).forEach(el => { if (!el.matches(ITEMS) && !el.querySelector(ITEMS)) els.push(el); });
+    els.forEach(el => {
+      const i = [...el.parentElement.children].indexOf(el);
+      el.classList.remove('in'); el.classList.add('rv');
+      el.style.setProperty('--d', Math.min(i, 6) * 0.08 + 's');
+      io.observe(el);
+    });
+  }
+
+  if (window.supabase) loadFromDB();
+
+  // ── 탭을 누르면 해당 페이지만 보이기 ──
+  const PAGES = ['home','about','classes','day','news','album','join','map'];
+  function show(){
+    const name = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + name));
+    document.querySelectorAll('.tabbar a').forEach(a => {
+      const on = a.getAttribute('href') === '#' + name;
+      a.classList.toggle('on', on);
+      if (on) { const bar = a.parentElement; bar.scrollLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2; }
+    });
+    window.scrollTo(0, 0);
+    setupReveal(document.getElementById('p-' + name));   // 페이지 들어올 때마다 다시 스르륵
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  // ── 반을 누르면 그 반 활동 보여주기 (2026 운영안내서 기준) ──
+  const BY_AGE = {
+    1: { cur:'표준보육과정', intro:'처음 엄마 아빠 품을 떠나 어린이집을 만나는 시기예요. 선생님과 애착을 쌓고, 일상과 놀이 속에서 천천히 적응해요.',
+         prog:[['표준보육과정 놀이','애착놀이(사회관계) · 일상놀이(기본생활) · 도란도란(의사소통) · 오감놀이(예술경험)'],
+               ['형님, 아우 프로그램','형님반 언니·오빠들과 어울리며 사랑받고 배워요'],
+               ['구해줘 지구, 탄소제로','분리수거와 재활용 놀이로 지구를 아끼는 마음을 길러요']],
+         after:['유스아이 체육','Speaking Up! 영어 (주 3회)','소꿉 오감활동'], afterNote:'1세반 방과 후 수업은 2학기부터 시작해요.',
+         grow:['몸을 조절하고 걷고 뛰는 힘이 늘어요','무엇이든 새롭게 해 보고 알아내고 싶어 해요','사물 이름을 말하고 원하는 것을 말로 표현하기 시작해요'] },
+    2: { cur:'표준보육과정', intro:'주변 모든 것이 궁금한 시기예요. ‘내가 할래!’가 많아지고, 친구와 함께 놀고 싶은 마음도 커져요.',
+         prog:[['표준보육과정 놀이','애착놀이(사회관계) · 일상놀이(기본생활) · 도란도란(의사소통) · 오감놀이(예술경험)'],
+               ['오플레이 교구','달마다 주제에 맞춘 오감 교구로 놀이를 넓혀요'],
+               ['형님, 아우 프로그램','형님반과 짝이 되어 함께 지내요'],
+               ['구해줘 지구, 탄소제로','분리수거와 재활용 놀이로 지구를 아끼는 마음을 길러요']],
+         after:['유스아이 체육','Speaking Up! 영어 (주 3회)','소꿉 오감활동'],
+         grow:['자기주장이 생기고 다양한 감정을 표현해요','좋아하는 놀이를 반복하고 어려운 것에도 도전해요','말로 자기 놀이를 설명하며 또래와 어울리고 싶어 해요'] },
+    3: { cur:'누리과정', intro:'유아반의 첫해예요. 놀이 속에서 스스로 해 보는 경험을 늘리고, 글자와 숫자도 놀이로 만나요.',
+         prog:[['누리과정 놀이 · 토모노트','동화를 듣고 다시 꾸며 보며 생각을 넓혀요'],
+               ['별별책방 · 보이는 언어 수어','책으로 깊이 놀고, 손짓과 표정으로 마음을 전하는 법을 배워요'],
+               ['창의미술 · 명화 미디어아트','움직이는 명화와 클래식으로 그림과 친해져요'],
+               ['모모 한글 · 수학','수준별 동화로 놀이하듯 한글과 수학을 익혀요'],
+               ['엠타이니 렌쥴리 코딩','놀잇감으로 순서와 규칙을 생각해 봐요'],
+               ['형님, 아우 · 탄소제로','동생을 챙기고, 지구를 아끼는 마음을 길러요']],
+         after:['유스아이 체육','Speaking Up! 영어 (주 3회)','야호 스피치','펀토리 뮤직킹'] },
+    4: { cur:'누리과정', intro:'‘왜?’가 많아지는 시기예요. 궁금한 것을 직접 찾아보고, 친구와 규칙을 정해 노는 재미를 알아가요.',
+         prog:[['누리과정 놀이 · 토모노트','동화를 듣고 다시 꾸며 보며 생각을 넓혀요'],
+               ['별별책방 · 보이는 언어 수어','책으로 깊이 놀고, 손짓과 표정으로 마음을 전하는 법을 배워요'],
+               ['창의미술 · 명화 미디어아트','움직이는 명화와 클래식으로 그림과 친해져요'],
+               ['모모 한글 · 수학','수준별 동화로 놀이하듯 한글과 수학을 익혀요'],
+               ['퍼니 씽크링크 코딩','놀이로 생각하는 힘과 문제 해결력을 길러요'],
+               ['KTA 한자 8급','쉬운 한자부터 차근차근'],
+               ['형님, 아우 · 탄소제로','동생을 챙기고, 지구를 아끼는 마음을 길러요']],
+         after:['체육 · 축구 (격주)','스내그 골프','반디셈 주산 (주 2회)','Speaking Up! 영어 (주 3회)','야호 스피치','피아노 · 우쿨렐레 · 성악'] },
+    5: { cur:'누리과정', intro:'뜰안애의 맏형님이에요. 초등학교 갈 준비를 하며 스스로 계획하고 끝까지 해내는 힘을 길러요.',
+         prog:[['초등 연계 프로그램','40분 수업, 10분 쉬는 시간처럼 학교 생활 흐름을 미리 경험해요'],
+               ['새롬누리 한글 · 수학','진단 후 매일 조금씩, 기초를 튼튼하게 다져요'],
+               ['플레이딩동 스마트 교육','전자칠판과 태블릿으로 주고받는 양방향 수업이에요'],
+               ['퍼니 씽크링크 코딩','놀이로 생각하는 힘과 문제 해결력을 길러요'],
+               ['별별책방 · 보이는 언어 수어','책으로 깊이 놀고, 손짓과 표정으로 마음을 전하는 법을 배워요'],
+               ['창의미술 · 명화 미디어아트','움직이는 명화와 클래식으로 그림과 친해져요'],
+               ['KTA 한자 7급','한 단계 높은 한자에 도전해요'],
+               ['형님, 아우 · 탄소제로','동생반을 챙기는 큰형님이 되어요']],
+         after:['체육 · 축구 (격주)','스내그 골프','반디셈 주산 (주 2회)','Speaking Up! 영어 (주 3회)','야호 스피치','피아노 · 우쿨렐레 · 성악'] },
+  };
+  const CLASSES = { 봄맞이:1, 사랑초:1, 설유화:2, 곰딸기:2, 해란초:3, 갯버들:4, 갯완두:5 };
+  function showClass(name){
+    const age = CLASSES[name], d = BY_AGE[age];
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.c === name));
+    const box = document.getElementById('cls-detail');
+    box.innerHTML = `
+      <div class="hd"><h3>${name}반</h3><span>만 ${age}세 · ${d.cur}</span></div>
+      <p class="intro">${d.intro}</p>
+      <div class="cls-cols">
+        <div><h4>뜰안애 중점 프로그램</h4><ul class="prog">${d.prog.map(([t,x]) => `<li><b>${t}</b><small>${x}</small></li>`).join('')}</ul>
+          ${d.grow ? `<ul class="grow">${d.grow.map(g => `<li>${g}</li>`).join('')}</ul>` : ''}</div>
+        <div><h4>방과 후 특별활동</h4><div class="after">${d.after.map(a => `<span>${a}</span>`).join('')}</div>
+          ${d.afterNote ? `<p class="fine">${d.afterNote}</p>` : ''}
+          <p class="fine">특별활동은 외부 강사 선생님이 요일별로 진행해요.</p></div>
+      </div>`;
+    box.classList.remove('in'); void box.offsetWidth; box.classList.add('rv','in');
+  }
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => showClass(c.dataset.c)));
+  showClass('봄맞이');
+
+  // ── 하루 일과 영아/유아 ──
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.routine').forEach(t => {
+      const on = t.id === b.dataset.r; t.classList.toggle('on', on);
+      if (on) t.querySelectorAll('tr').forEach(tr => { tr.classList.remove('in'); void tr.offsetWidth; tr.classList.add('in'); });
+    });
+  }));
+
+  // ── (예전) 유아반 연령 탭 ──
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+    document.querySelectorAll('.age').forEach(a => a.classList.toggle('on', a.id === 'age' + t.dataset.age));
+  }));
+</script>
+</body>
+</html>

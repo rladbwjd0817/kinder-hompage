@@ -1,0 +1,9 @@
+# 인터넷에 올라가면 안 되는 파일 (SQL·문서·메모)
+*.sql
+*.md
+*.txt
+*.docx
+*.hwp
+*.hwpx
+*.pdf
+.claude/

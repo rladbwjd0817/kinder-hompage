@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>관리자 · 뜰안애어린이집</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--orange:#eb9023;--orange-soft:#fdf0e1;--orange-ink:#c46f0f;--green:#8bbb47;--green-soft:#eef5e3;--green-ink:#5c8a22;--yellow-soft:#fef5e4;--bg:#fffdf8;--ink:#3a332b;--sub:#7a7166;--line:#f0e8da;--red:#d9534f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .top{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700}
+  .brand img{width:32px}
+  .brand small{background:var(--orange);color:#fff;border-radius:6px;padding:1px 7px;font-size:.72rem}
+  .top-r{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--sub)}
+  button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-block}
+  button:disabled{opacity:.5;cursor:wait}
+  .primary{background:var(--orange);border-color:var(--orange);color:#fff}
+  .green{background:var(--green);border-color:var(--green);color:#fff}
+  .danger{color:var(--red);border-color:#f3d0cf}
+  .small{padding:5px 10px;font-size:.82rem}
+  input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;background:#fff;color:var(--ink)}
+  textarea{resize:vertical}
+  label{font-size:.85rem;font-weight:600;color:var(--sub);display:block;margin-bottom:4px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+  .card h2{font-size:1.1rem;margin-bottom:14px}
+  .row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+  .row>*{flex:1;min-width:120px}
+  .row>.auto{flex:0 0 auto;min-width:0}
+  .stack>*+*{margin-top:12px}
+  .muted{color:var(--sub);font-size:.85rem}
+
+  .tabs{display:flex;gap:6px;margin:22px 0 18px}
+  .tabs button{border-radius:999px;padding:9px 18px}
+  .tabs button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+  .panel{display:none}.panel.on{display:block}
+
+  /* 로그인 */
+  #login{max-width:380px;margin:12vh auto;text-align:center}
+  #login img{width:70px;margin:0 auto 10px}
+  #login h1{font-size:1.3rem;margin-bottom:18px}
+  #login .card{text-align:left}
+
+  /* 공지 목록 */
+  .list{list-style:none}
+  .list li{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .list li:last-child{border:0}
+  .list .t{flex:1}
+  .tag{font-size:.72rem;border-radius:6px;padding:2px 8px;margin-right:6px;font-weight:700;background:var(--green-soft);color:var(--green-ink)}
+  .tag.행사{background:var(--orange-soft);color:var(--orange-ink)}
+  .tag.긴급{background:#fde3e2;color:var(--red)}
+
+  /* 식단 */
+  .meal{width:100%;border-collapse:collapse;min-width:640px}
+  .meal th{background:var(--green-soft);padding:8px;font-size:.88rem}
+  .meal tbody th{background:var(--orange-soft);white-space:nowrap}
+  .meal td{padding:4px}
+  .meal textarea{min-height:92px;font-size:.88rem;padding:8px}
+  .scroll-x{overflow-x:auto}
+
+  /* 앨범 */
+  .albums{display:grid;gap:14px}
+  .album-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .thumbs div{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--green-soft)}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  .thumbs button{position:absolute;top:4px;right:4px;padding:0;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:0;font-size:.8rem}
+  .warn{background:var(--yellow-soft);border-radius:12px;padding:12px 14px;font-size:.86rem;color:var(--sub);margin-bottom:14px}
+
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- 로그인 화면 -->
+<div id="login" class="wrap" hidden>
+  <img src="logo.png" alt="">
+  <h1>뜰안애 홈페이지 관리자</h1>
+  <form class="card stack" id="login-form">
+    <div><label>이메일</label><input type="email" id="email" required autocomplete="username"></div>
+    <div><label>비밀번호</label><input type="password" id="pw" required autocomplete="current-password"></div>
+    <button class="primary" style="width:100%">로그인</button>
+    <p class="muted" id="login-msg"></p>
+  </form>
+  <a href="index.html" class="muted">← 홈페이지로</a>
+</div>
+
+<!-- 관리자 화면 -->
+<div id="app" hidden>
+  <header><div class="wrap top">
+    <div class="brand"><img src="logo.png" alt="">뜰안애어린이집 <small>관리자</small></div>
+    <div class="top-r"><span id="who"></span><a class="btn small" href="index.html" target="_blank">홈페이지 보기</a><button class="small" id="logout">로그아웃</button></div>
+  </div></header>
+
+  <div class="wrap">
+    <div class="tabs">
+      <button data-p="notice" class="on">📢 공지사항</button>
+      <button data-p="meal">🍚 식단</button>
+      <button data-p="album">📷 행사 앨범</button>
+    </div>
+
+    <!-- 공지 -->
+    <section class="panel on" id="notice">
+      <form class="card stack" id="n-form">
+        <h2 id="n-form-title">새 공지 쓰기</h2>
+        <div class="row">
+          <div class="auto" style="width:110px"><label>분류</label>
+            <select id="n-tag"><option>안내</option><option>행사</option><option>긴급</option></select></div>
+          <div><label>제목</label><input id="n-title" required maxlength="100"></div>
+        </div>
+        <div><label>내용 (홈페이지에서 제목을 누르면 펼쳐져요)</label><textarea id="n-body" rows="6"></textarea></div>
+        <div class="row" style="align-items:center">
+          <label class="auto" style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="n-pin" style="width:auto"> 맨 위에 고정</label>
+          <div style="text-align:right">
+            <button type="button" id="n-cancel" hidden>취소</button>
+            <button class="primary" id="n-save">등록하기</button>
+          </div>
+        </div>
+      </form>
+      <div class="card"><h2>등록된 공지</h2><ul class="list" id="n-list"><li class="muted">불러오는 중…</li></ul></div>
+    </section>
+
+    <!-- 식단 -->
+    <section class="panel" id="meal">
+      <div class="card">
+        <h2>주간 식단</h2>
+        <div class="row" style="margin-bottom:14px;align-items:center">
+          <button class="auto" id="m-prev">◀ 지난 주</button>
+          <div style="text-align:center"><b id="m-label"></b><br><input type="date" id="m-date" style="width:auto;padding:4px 8px;margin-top:4px"></div>
+          <button class="auto" id="m-next">다음 주 ▶</button>
+        </div>
+        <p class="muted" style="margin-bottom:10px">한 칸에 여러 메뉴는 줄을 바꿔서 쓰세요. 비워 둔 칸은 홈페이지에서 빈칸으로 보여요.</p>
+        <div class="scroll-x"><table class="meal" id="m-table"></table></div>
+        <div class="row" style="margin-top:14px">
+          <button class="auto" id="m-copy">지난 주 식단 불러오기</button>
+          <div></div>
+          <button class="auto primary" id="m-save">이 주 식단 저장</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 앨범 -->
+    <section class="panel" id="album">
+      <form class="card stack" id="a-form">
+        <h2>새 앨범 만들기</h2>
+        <div class="warn">📌 아이 얼굴이 나온 사진은 <b>학부모 사진 공개 동의</b>를 받은 아이만 올려 주세요. 홈페이지는 누구나 볼 수 있어요.</div>
+        <div class="row">
+          <div><label>행사 이름</label><input id="a-title" required maxlength="60" placeholder="예: 2026 뜰안애 Festival"></div>
+          <div class="auto" style="width:170px"><label>날짜</label><input type="date" id="a-date"></div>
+        </div>
+        <div><label>사진 (여러 장 한 번에 고를 수 있어요 · 자동으로 용량을 줄여서 올려요)</label><input type="file" id="a-files" accept="image/*" multiple></div>
+        <div style="text-align:right"><button class="primary" id="a-save">앨범 올리기</button></div>
+        <p class="muted" id="a-progress"></p>
+      </form>
+      <div class="albums" id="a-list"><p class="muted">불러오는 중…</p></div>
+    </section>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2500); }
+function fail(e){ console.error(e); toast('⚠️ ' + (e?.message || '오류가 났어요')); }
+
+/* ───────── 로그인 ───────── */
+async function boot(){
+  const { data:{ session } } = await supa.auth.getSession();
+  if (!session) { $('login').hidden=false; $('app').hidden=true; return; }
+  const { data:isAdmin } = await supa.rpc('hp_is_admin');
+  if (!isAdmin) {
+    await supa.auth.signOut();
+    $('login').hidden=false; $('app').hidden=true;
+    $('login-msg').textContent='관리자로 등록되지 않은 계정이에요. (supabase_homepage.sql 의 관리자 이메일 확인)';
+    return;
+  }
+  $('who').textContent = session.user.email;
+  $('login').hidden=true; $('app').hidden=false;
+  loadNotices(); showWeek(mondayOf(new Date())); loadAlbums();
+}
+$('login-form').onsubmit = async e => {
+  e.preventDefault();
+  $('login-msg').textContent='로그인 중…';
+  const { error } = await supa.auth.signInWithPassword({ email:$('email').value.trim(), password:$('pw').value });
+  if (error) { $('login-msg').textContent='이메일 또는 비밀번호가 맞지 않아요.'; return; }
+  $('pw').value=''; $('login-msg').textContent=''; boot();
+};
+$('logout').onclick = async () => { await supa.auth.signOut(); location.reload(); };
+
+// 30분 동안 아무것도 안 하면 자동 로그아웃 (자리 비운 사이 다른 사람이 쓰지 못하게)
+let idleTimer;
+function resetIdle(){
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(async () => {
+    if ($('app').hidden) return;
+    await supa.auth.signOut(); alert('30분 동안 사용하지 않아 자동으로 로그아웃했어요.'); location.reload();
+  }, 30*60*1000);
+}
+['click','keydown','mousemove','touchstart'].forEach(ev => addEventListener(ev, resetIdle, { passive:true }));
+resetIdle();
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x===b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id===b.dataset.p));
+});
+
+/* ───────── 공지사항 ───────── */
+let notices = [], editingId = null;
+async function loadNotices(){
+  const { data, error } = await supa.from('hp_notices').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false});
+  if (error) return fail(error);
+  notices = data;
+  $('n-list').innerHTML = data.length ? data.map(n => `
+    <li><span class="t">${n.pinned?'📌 ':''}<span class="tag ${esc(n.tag)}">${esc(n.tag)}</span>${esc(n.title)}<br><span class="muted">${dotDate(n.created_at)}</span></span>
+      <button class="small" onclick="editNotice(${n.id})">수정</button>
+      <button class="small danger" onclick="delNotice(${n.id})">삭제</button></li>`).join('')
+    : '<li class="muted">아직 공지가 없어요.</li>';
+}
+function resetNoticeForm(){ editingId=null; $('n-form').reset(); $('n-form-title').textContent='새 공지 쓰기'; $('n-save').textContent='등록하기'; $('n-cancel').hidden=true; }
+function editNotice(id){
+  const n = notices.find(x=>x.id===id); if(!n) return;
+  editingId=id; $('n-tag').value=n.tag; $('n-title').value=n.title; $('n-body').value=n.body; $('n-pin').checked=n.pinned;
+  $('n-form-title').textContent='공지 수정'; $('n-save').textContent='수정 저장'; $('n-cancel').hidden=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('n-cancel').onclick = resetNoticeForm;
+$('n-form').onsubmit = async e => {
+  e.preventDefault();
+  const row = { tag:$('n-tag').value, title:$('n-title').value.trim(), body:$('n-body').value.trim(), pinned:$('n-pin').checked };
+  $('n-save').disabled=true;
+  const { error } = editingId ? await supa.from('hp_notices').update(row).eq('id',editingId) : await supa.from('hp_notices').insert(row);
+  $('n-save').disabled=false;
+  if (error) return fail(error);
+  toast(editingId ? '공지를 고쳤어요' : '공지를 올렸어요'); resetNoticeForm(); loadNotices();
+};
+async function delNotice(id){
+  const n = notices.find(x=>x.id===id);
+  if (!confirm(`'${n.title}' 공지를 지울까요?`)) return;
+  const { error } = await supa.from('hp_notices').delete().eq('id',id);
+  if (error) return fail(error);
+  toast('지웠어요'); loadNotices();
+}
+
+/* ───────── 식단 ───────── */
+let curMon;
+$('m-table').innerHTML = `<thead><tr><th></th>${DAYS.map(([,k])=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${
+  MEALS.map(([m,label])=>`<tr><th>${label}</th>${DAYS.map(([d])=>`<td><textarea data-d="${d}" data-m="${m}"></textarea></td>`).join('')}</tr>`).join('')}</tbody>`;
+function fillMeal(data){ document.querySelectorAll('#m-table textarea').forEach(t => t.value = data?.[t.dataset.d]?.[t.dataset.m] ?? ''); }
+async function showWeek(mon){
+  curMon = mon; $('m-label').textContent = weekLabel(mon); $('m-date').value = ymd(mon);
+  fillMeal({});
+  const { data, error } = await supa.from('hp_meals').select('data').eq('week_start', ymd(mon)).maybeSingle();
+  if (error) return fail(error);
+  fillMeal(data?.data);
+}
+const shift = n => { const d=new Date(curMon); d.setDate(d.getDate()+n); showWeek(d); };
+$('m-prev').onclick = () => shift(-7);
+$('m-next').onclick = () => shift(7);
+$('m-date').onchange = e => e.target.value && showWeek(mondayOf(parseYmd(e.target.value)));
+$('m-copy').onclick = async () => {
+  const prev = new Date(curMon); prev.setDate(prev.getDate()-7);
+  const { data } = await supa.from('hp_meals').select('data').eq('week_start', ymd(prev)).maybeSingle();
+  if (!data) return toast('지난 주 식단이 없어요');
+  fillMeal(data.data); toast('지난 주 식단을 불러왔어요. 고친 뒤 저장하세요');
+};
+$('m-save').onclick = async () => {
+  const data = {};
+  document.querySelectorAll('#m-table textarea').forEach(t => { (data[t.dataset.d] ??= {})[t.dataset.m] = t.value.trim(); });
+  $('m-save').disabled=true;
+  const { error } = await supa.from('hp_meals').upsert({ week_start:ymd(curMon), data, updated_at:new Date().toISOString() });
+  $('m-save').disabled=false;
+  if (error) return fail(error);
+  toast(weekLabel(curMon) + ' 식단을 저장했어요');
+};
+
+/* ───────── 앨범 ───────── */
+// 사진을 긴 쪽 1600px JPEG로 줄여서 올림 (휴대폰 원본은 너무 커서)
+function shrink(file, max=1600){
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? ok(b) : no(new Error('사진 변환 실패')), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error(file.name + ' 을(를) 읽을 수 없어요')); };
+    img.src = url;
+  });
+}
+async function uploadPhotos(albumId, files){
+  const paths = [];
+  for (let i=0; i<files.length; i++){
+    $('a-progress').textContent = `사진 올리는 중… ${i+1} / ${files.length}`;
+    const blob = await shrink(files[i]);
+    const path = `${albumId}/${Date.now()}-${i}.jpg`;
+    const { error } = await supa.storage.from(ALBUM_BUCKET).upload(path, blob, { contentType:'image/jpeg' });
+    if (error) throw error;
+    paths.push(path);
+  }
+  $('a-progress').textContent = '';
+  return paths;
+}
+let albums = [];
+async function loadAlbums(){
+  const { data, error } = await supa.from('hp_albums').select('*').order('event_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});
+  if (error) return fail(error);
+  albums = data;
+  $('a-list').innerHTML = data.length ? data.map(a => `
+    <div class="card">
+      <div class="album-head">
+        <div><b>${esc(a.title)}</b> <span class="muted">${dotDate(a.event_date)} · 사진 ${a.photos.length}장</span></div>
+        <div>
+          <label class="btn small" style="display:inline-block;margin:0;color:var(--ink)">＋ 사진 추가<input type="file" accept="image/*" multiple hidden onchange="addPhotos(${a.id}, this)"></label>
+          <button class="small danger" onclick="delAlbum(${a.id})">앨범 삭제</button>
+        </div>
+      </div>
+      <div class="thumbs">${a.photos.map(p=>`<div><img src="${photoUrl(p)}" loading="lazy" alt=""><button title="이 사진 빼기" onclick="delPhoto(${a.id}, '${esc(p)}')">✕</button></div>`).join('') || '<span class="muted">사진이 없어요</span>'}</div>
+    </div>`).join('') : '<p class="muted">아직 앨범이 없어요.</p>';
+}
+$('a-form').onsubmit = async e => {
+  e.preventDefault();
+  const files = [...$('a-files').files];
+  if (!files.length) return toast('사진을 골라 주세요');
+  $('a-save').disabled = true;
+  try {
+    const { data:al, error } = await supa.from('hp_albums').insert({ title:$('a-title').value.trim(), event_date:$('a-date').value || null }).select().single();
+    if (error) throw error;
+    const photos = await uploadPhotos(al.id, files);
+    const { error:e2 } = await supa.from('hp_albums').update({ photos }).eq('id', al.id);
+    if (e2) throw e2;
+    toast(`사진 ${photos.length}장으로 앨범을 만들었어요`); $('a-form').reset(); loadAlbums();
+  } catch (err) { fail(err); $('a-progress').textContent=''; loadAlbums(); }
+  $('a-save').disabled = false;
+};
+async function addPhotos(id, input){
+  const files = [...input.files]; if (!files.length) return;
+  try {
+    const more = await uploadPhotos(id, files);
+    const a = albums.find(x=>x.id===id);
+    const { error } = await supa.from('hp_albums').update({ photos:[...a.photos, ...more] }).eq('id', id);
+    if (error) throw error;
+    toast(`${more.length}장 추가했어요`); loadAlbums();
+  } catch (err) { fail(err); $('a-progress').textContent=''; }
+}
+async function delPhoto(id, path){
+  if (!confirm('이 사진을 앨범에서 지울까요?')) return;
+  const a = albums.find(x=>x.id===id);
+  const { error } = await supa.from('hp_albums').update({ photos:a.photos.filter(p=>p!==path) }).eq('id', id);
+  if (error) return fail(error);
+  await supa.storage.from(ALBUM_BUCKET).remove([path]);
+  toast('사진을 지웠어요'); loadAlbums();
+}
+async function delAlbum(id){
+  const a = albums.find(x=>x.id===id);
+  if (!confirm(`'${a.title}' 앨범과 사진 ${a.photos.length}장을 모두 지울까요? 되돌릴 수 없어요.`)) return;
+  if (a.photos.length) await supa.storage.from(ALBUM_BUCKET).remove(a.photos);
+  const { error } = await supa.from('hp_albums').delete().eq('id', id);
+  if (error) return fail(error);
+  toast('앨범을 지웠어요'); loadAlbums();
+}
+
+boot();
+</script>
+</body>
+</html>
